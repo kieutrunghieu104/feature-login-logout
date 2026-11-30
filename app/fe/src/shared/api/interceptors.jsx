@@ -1,4 +1,7 @@
+import { refreshTokenAPI } from "./httpClient";
+
 const setupInterceptors = (httpClient) => {
+  let refreshPromise = null;
   httpClient.interceptors.request.use(
     config => {
       const accessToken = localStorage.getItem("accessToken");
@@ -14,18 +17,24 @@ const setupInterceptors = (httpClient) => {
     response => {
       return response.data
     },
-    error => {
-      if (error.response?.status === 401) {
-        localStorage.removeItem("accessToken");
-        location.href = "/login";
+    async error => {
+      const originalRequest = error.config;
+      if (error.response?.status === 401 && !originalRequest._retry) {
+        originalRequest._retry = true;
+        try {
+          if (!refreshPromise) {
+            refreshPromise = refreshTokenAPI()
+              .then(res => {
+                const { accessToken } = res.data;
+                localStorage.setItem("accessToken", accessToken);
+                return accessToken;
+              })
+              .finally(() => {
+                refreshPromise = null;
+              });
+          }
+        } catch 
       }
-      if (error.response) {
-        return Promise.reject(error.response.data);
-      }
-      if (error.request) {
-        return Promise.reject({ message: "Kết nối đến máy chủ thất bại" });
-      }
-      return Promise.reject({ message: "Lỗi trong quá trình tạo request" });
     },
   );
 };

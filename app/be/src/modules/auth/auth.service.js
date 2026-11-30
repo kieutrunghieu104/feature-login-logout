@@ -82,7 +82,7 @@ const refreshTokenService = async refreshToken => {
         revokeAt: new Date(),
       }
     }).exec();
-    throw new AppError("Refresh Token đã được sử dụng hoặc không hợp lệ. Phiên đăng nhập đã bị thu hồi", 401);
+    throw new AppError("Refresh Token đã được sử dụng trước đó. Phiên đăng nhập đã bị thu hồi", 401);
   }
   const user = await User.findById(decoded.sub).lean().exec();
   if (!user || !user.isActive) {
