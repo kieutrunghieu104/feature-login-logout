@@ -11,9 +11,19 @@ const httpClient = axios.create({
   },
   withCredentials: true,
 });
+
+const refreshClient = axios.create({
+  baseURL: env.VITE_API_URL,
+  timeout: 10000,
+  headers: {
+    "Content-Type": "application/json",
+  },
+  withCredentials: true,
+})
+
 setupInterceptors(httpClient);
 
-const refreshTokenAPI = () => httpClient.post("/refresh-token");
+const refreshTokenAPI = () => refreshClient.post("/refresh-token");
 
 export {
   refreshTokenAPI,
