@@ -1,5 +1,6 @@
 import { config } from "dotenv";
 config({ path: ".env.development" });
+// config({ path: ".env.production" });
 const env = {
   NODE_ENV: process.env.NODE_ENV,
   PORT: Number(process.env.PORT),

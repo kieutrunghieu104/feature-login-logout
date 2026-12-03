@@ -2,7 +2,7 @@ import User from "../users/user.model.js";
 import RefreshSession from "../refreshSession/refreshSession.model.js";
 import AppError from "../../utils/AppError.js";
 import { generateToken, verifyToken } from "../../utils/JwtProvider.js";
-import { hashData, generateId } from "../../utils/CrytoProvider.js";
+import { hashData, generateId } from "../../utils/CryptoProvider.js";
 import env from "../../config/env.js";
 import ms from "ms";
 
